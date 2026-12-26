@@ -1,0 +1,71 @@
+<div class="max-w-2xl">
+
+    <!-- Etiqueta institucional -->
+    <span class="inline-flex max-w-full items-center gap-2 rounded-full border border-[#D8B85A]/50 bg-[#D8B85A]/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#F3D477] sm:text-xs">
+        
+        <span>
+            Iglesia Cristiana Pentecostés · Movimiento Misionero Mundial
+        </span>
+
+    </span>
+
+    <!-- Título principal -->
+    <h1
+        id="hero-title"
+        class="mt-5 max-w-xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl"
+    >
+        IGLESIA CENTRAL
+        <span class="block">TARIJA</span>
+    </h1>
+
+    <!-- Descripción -->
+    <p class="mt-5 max-w-md text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
+        Una casa de fe, oración y servicio donde cada familia
+        encuentra a Dios y su propósito.
+    </p>
+
+    <!-- Acciones -->
+    <div class="mt-7 flex flex-wrap items-center gap-3">
+
+        <!-- Horarios de culto -->
+        <a
+            href="#meetings"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1783C1] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-black/20 transition-all duration-200 hover:bg-[#0A3C6E] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
+        >
+            <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+            >
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/>
+            </svg>
+
+            Horarios de Culto
+        </a>
+
+        <!-- Conócenos -->
+        <a
+            href="{% url 'pages:churches' %}"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/45 bg-white/5 px-5 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
+        >
+            Conócenos
+
+            <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+            >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+            </svg>
+        </a>
+
+    </div>
+
+</div>

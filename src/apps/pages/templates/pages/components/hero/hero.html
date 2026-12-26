@@ -1,0 +1,40 @@
+{% load static %}
+
+<section
+    id="inicio"
+    aria-labelledby="hero-title"
+    class="relative isolate min-h-[680px] overflow-hidden bg-[#071F3A] sm:min-h-[720px] lg:min-h-[640px] lg:h-[min(760px,calc(100svh-180px))]"
+>
+
+    <!-- Fotografía institucional -->
+    <div class="absolute inset-0 -z-20">
+        <img
+            src="{% static 'images/home/hero/church-central.webp' %}"
+            alt=""
+            fetchpriority="high"
+            class="h-full w-full object-cover object-center"
+        >
+    </div>
+
+    <!-- Degradado horizontal -->
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#061B30]/95 via-[#061B30]/75 to-[#061B30]/15"></div>
+
+    <!-- Degradado inferior -->
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#061B30]/70 via-transparent to-[#061B30]/10"></div>
+
+    <!-- Contenido principal -->
+    <div class="relative z-10 mx-auto flex min-h-[680px] max-w-7xl flex-col items-start justify-center gap-7 px-5 py-12 sm:min-h-[720px] sm:gap-8 sm:px-8 sm:py-14 lg:min-h-0 lg:h-full lg:gap-7 lg:px-12 lg:py-10">
+
+        <!-- Presentación, descripción y botones -->
+        <div class="w-full max-w-2xl">
+            {% include "pages/components/hero/hero_content.html" %}
+        </div>
+
+        <!-- Lema institucional debajo de los botones -->
+        <div class="w-full max-w-md">
+            {% include "pages/components/hero/annual_motto_card.html" %}
+        </div>
+
+    </div>
+
+</section>

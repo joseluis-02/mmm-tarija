@@ -1,0 +1,75 @@
+{% if special_services %}
+
+<section>
+
+    <div class="mb-4 flex items-center justify-between">
+
+        <h3 class="text-lg font-extrabold tracking-tight text-[#0A3C6E] sm:text-xl">
+            Servicios especiales
+        </h3>
+
+        <span class="rounded-full bg-[#EAF4FB] px-3 py-1 text-xs font-semibold text-[#1783C1]">
+            Próximos eventos
+        </span>
+
+    </div>
+
+    <div class="grid gap-3 md:grid-cols-2">
+
+        {% for service in special_services %}
+
+            <article class="flex gap-4 rounded-xl border border-[#D7E1EC] bg-white p-4 shadow-sm transition duration-200 hover:border-[#1783C1]/50 hover:shadow-md">
+
+                <!-- Fecha -->
+                <div class="flex w-[62px] shrink-0 flex-col items-center justify-center self-start rounded-xl bg-[#F4F7FB] px-2 py-3">
+
+                    <span class="text-xs font-bold uppercase text-[#1783C1]">
+                        {{ service.starts_at|date:"M" }}
+                    </span>
+
+                    <span class="mt-1 text-2xl font-extrabold leading-none text-[#0A3C6E]">
+                        {{ service.starts_at|date:"d" }}
+                    </span>
+
+                </div>
+
+                <!-- Información -->
+                <div class="min-w-0 flex-1">
+
+                    <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#1783C1]">
+                        Actividad especial
+                    </p>
+
+                    <h4 class="mt-1 text-base font-bold leading-snug text-[#0A3C6E]">
+                        {{ service.title }}
+                    </h4>
+
+                    {% if service.description %}
+                        <p class="mt-1.5 text-sm leading-5 text-[#64748B]">
+                            {{ service.description }}
+                        </p>
+                    {% endif %}
+
+                    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-[#64748B]">
+
+                        <span>
+                            {{ service.starts_at|date:"g:i A" }}
+                        </span>
+
+                        <span>
+                            {{ service.location }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}

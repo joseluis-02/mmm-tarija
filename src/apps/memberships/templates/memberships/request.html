@@ -1,0 +1,296 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Solicitar membresía | MMM Tarija{% endblock %}
+
+{% block meta_description %}
+Solicita pertenecer a una iglesia del Movimiento Misionero Mundial Tarija.
+{% endblock %}
+
+{% block content %}
+
+<section class="min-h-[70vh] bg-[#F4F7FB] px-5 py-12 sm:px-6 sm:py-16">
+
+    <div class="mx-auto max-w-xl">
+
+        <!-- Encabezado -->
+        <header class="mb-8">
+            <span class="text-xs font-bold uppercase tracking-[0.15em] text-[#1783C1]">
+                Comunidad MMM Tarija
+            </span>
+
+            <h1 class="mt-3 font-[Manrope] text-3xl font-extrabold tracking-tight text-[#0A3C6E] sm:text-4xl">
+                Membresía
+            </h1>
+
+            <p class="mt-3 max-w-lg text-sm leading-6 text-gray-500 sm:text-base">
+                Forma parte de una de nuestras iglesias y mantente conectado
+                con las actividades de tu congregación.
+            </p>
+        </header>
+
+        <!-- Tarjeta principal -->
+        <div class="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm">
+
+            <div class="p-6 sm:p-8">
+
+                <!-- Mensajes -->
+                {% if messages %}
+                    <div class="mb-6 space-y-3" aria-live="polite">
+                        {% for message in messages %}
+                            <div class="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800">
+                                <svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+
+                                <p>{{ message }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if membership %}
+
+                    <!-- Solicitud pendiente -->
+                    {% if membership.status == "PENDING" %}
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+
+                            <div class="min-w-0">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">
+                                    Solicitud enviada
+                                </span>
+
+                                <h2 class="mt-1 text-xl font-bold text-gray-900">
+                                    En revisión
+                                </h2>
+
+                                <p class="mt-2 text-sm leading-6 text-gray-500">
+                                    Tu solicitud está siendo revisada por la administración.
+                                    Te informaremos cuando se actualice su estado.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex items-center justify-between gap-4 rounded-xl bg-[#F4F7FB] px-4 py-4">
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium text-gray-500">
+                                    Iglesia seleccionada
+                                </p>
+
+                                <p class="mt-1 truncate text-sm font-semibold text-gray-900">
+                                    {{ membership.church.name }}
+                                </p>
+                            </div>
+
+                            <span class="shrink-0 rounded-full bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-700">
+                                Pendiente
+                            </span>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-between gap-4 border-t border-gray-100 pt-4">
+                            <span class="text-sm text-gray-500">
+                                Fecha de solicitud
+                            </span>
+
+                            <span class="text-sm font-semibold text-gray-700">
+                                {{ membership.requested_at|date:"d/m/Y" }}
+                            </span>
+                        </div>
+
+                    <!-- Membresía activa -->
+                    {% elif membership.status == "ACTIVE" %}
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-green-700">
+                                    Membresía confirmada
+                                </span>
+
+                                <h2 class="mt-1 text-xl font-bold text-gray-900">
+                                    Ya eres miembro
+                                </h2>
+
+                                <p class="mt-2 text-sm leading-6 text-gray-500">
+                                    Tu membresía está activa. Ya formas parte oficialmente
+                                    de esta iglesia.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 rounded-xl bg-[#F4F7FB] px-4 py-4">
+                            <p class="text-xs font-medium text-gray-500">
+                                Iglesia
+                            </p>
+
+                            <p class="mt-1 text-sm font-semibold text-gray-900">
+                                {{ membership.church.name }}
+                            </p>
+                        </div>
+
+                    <!-- Membresía suspendida -->
+                    {% elif membership.status == "SUSPENDED" %}
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L2.8 17.2A2 2 0 004.5 20h15a2 2 0 001.7-2.8L13.7 3.9a2 2 0 00-3.4 0z"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-red-700">
+                                    Estado de membresía
+                                </span>
+
+                                <h2 class="mt-1 text-xl font-bold text-gray-900">
+                                    Membresía suspendida
+                                </h2>
+
+                                <p class="mt-2 text-sm leading-6 text-gray-500">
+                                    Tu membresía se encuentra suspendida.
+                                    Comunícate con la administración de tu iglesia
+                                    para obtener más información.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 rounded-xl bg-[#F4F7FB] px-4 py-4">
+                            <p class="text-xs font-medium text-gray-500">
+                                Iglesia
+                            </p>
+
+                            <p class="mt-1 text-sm font-semibold text-gray-900">
+                                {{ membership.church.name }}
+                            </p>
+                        </div>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <!-- Formulario de solicitud -->
+                    <div class="mb-7">
+                        <h2 class="text-lg font-bold text-gray-900">
+                            ¿A qué iglesia perteneces?
+                        </h2>
+
+                        <p class="mt-1 text-sm leading-6 text-gray-500">
+                            Selecciona tu iglesia para enviar una solicitud de membresía.
+                        </p>
+                    </div>
+
+                    {% if form.non_field_errors %}
+                        <div class="mb-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        <div>
+                            <label
+                                for="{{ form.church.id_for_label }}"
+                                class="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                Iglesia
+                            </label>
+
+                            {{ form.church }}
+
+                            {% if form.church.errors %}
+                                <div class="mt-2 text-sm text-red-600" role="alert">
+                                    {{ form.church.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mt-6 rounded-xl bg-[#F4F7FB] p-4">
+                            <div class="flex items-start gap-3">
+                                <svg class="mt-0.5 h-5 w-5 shrink-0 text-[#1783C1]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3h.008v.008H12v-.008zM10.3 3.9L2.8 17.2A2 2 0 004.5 20h15a2 2 0 001.7-2.8L13.7 3.9a2 2 0 00-3.4 0z"/>
+                                </svg>
+
+                                <p class="text-sm leading-6 text-gray-600">
+                                    Tu solicitud será revisada por la administración.
+                                    La membresía será oficial únicamente después de su aprobación.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button
+                            id="membership-submit"
+                            type="submit"
+                            disabled
+                            class="mt-7 inline-flex w-full items-center justify-center rounded-lg bg-[#0A3C6E] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#082F56] focus:outline-none focus:ring-4 focus:ring-[#0A3C6E]/20 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none"
+                        >
+                            Enviar solicitud
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+            {% if membership %}
+                <div class="border-t border-gray-100 bg-gray-50/70 px-6 py-4 sm:px-8">
+                    <a
+                        href="{% url 'memberships:status' %}"
+                        class="inline-flex items-center gap-2 text-sm font-semibold text-[#0A3C6E] transition hover:text-[#1783C1]"
+                    >
+                        Consultar mi membresía
+
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                        </svg>
+                    </a>
+                </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const churchSelect = document.getElementById(
+            "{{ form.church.id_for_label }}"
+        );
+
+        const submitButton = document.getElementById(
+            "membership-submit"
+        );
+
+        if (!churchSelect || !submitButton) {
+            return;
+        }
+
+        const updateSubmitButton = () => {
+            submitButton.disabled = !churchSelect.value;
+        };
+
+        churchSelect.addEventListener("change", updateSubmitButton);
+
+        updateSubmitButton();
+    });
+</script>
+{% endblock %}

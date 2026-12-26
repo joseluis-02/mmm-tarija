@@ -1,0 +1,31 @@
+{% load static %}
+
+<a
+    href="{% url 'pages:home' %}"
+    aria-label="Movimiento Misionero Mundial Tarija - Inicio"
+    class="group inline-flex min-w-0 flex-1 items-center gap-3 sm:gap-5"
+>
+    <!-- Logotipo oficial -->
+    <span class="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white shadow-sm sm:size-16">
+        <img
+            src="{% static 'images/branding/logo-mmm-tarija.svg' %}"
+            alt="Logotipo oficial de MMM Tarija"
+            class="block size-full object-contain"
+            width="64"
+            height="64"
+        >
+    </span>
+
+    <!-- Identidad institucional -->
+    <span class="flex min-w-0 flex-col justify-center gap-1.5">
+
+        <span class="truncate font-display text-xs font-extrabold leading-tight tracking-tight text-white sm:text-base md:text-lg lg:text-xl">
+            MOVIMIENTO MISIONERO MUNDIAL
+        </span>
+
+        <span class="truncate font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-white sm:text-xs sm:tracking-[0.12em]">
+            IGLESIA CENTRAL · TARIJA
+        </span>
+
+    </span>
+</a>

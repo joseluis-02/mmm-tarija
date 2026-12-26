@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        rel="icon"
+        href="{% static 'images/branding/logo-mmm-tarija.ico' %}"
+        type="image/x-icon"
+    >
+
+    <meta name="theme-color" content="#0A3C6E">
+    <meta name="description" content="{% block meta_description %}Acceso seguro a la plataforma institucional del Movimiento Misionero Mundial Tarija.{% endblock %}">
+
+    <title>{% block title %}Acceso institucional | MMM Tarija{% endblock %}</title>
+
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Estilos principales -->
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="min-h-screen bg-[#F4F7FB] font-[Manrope] text-[#333333] antialiased">
+
+    <main class="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-10 sm:px-8">
+
+        <!-- Elementos decorativos del fondo -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div class="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#1783C1]/5 blur-3xl"></div>
+
+            <div class="absolute -bottom-48 -right-32 h-[30rem] w-[30rem] rounded-full bg-[#0A3C6E]/5 blur-3xl"></div>
+        </div>
+
+        <!-- Contenido de autenticación -->
+        <div class="relative z-10 w-full max-w-md">
+
+            {% block content %}{% endblock %}
+
+            <!-- Información de seguridad -->
+            <div class="mt-8 flex items-center justify-center gap-2 text-center text-xs text-[#7B8794]">
+                <svg
+                    class="h-4 w-4 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    aria-hidden="true"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 3 4.5 6v5.5c0 4.5 3.1 7.8 7.5 9.5 4.4-1.7 7.5-5 7.5-9.5V6L12 3Z"
+                    />
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="m9 12 2 2 4-4"
+                    />
+                </svg>
+
+                <span>Conexión segura · Acceso mediante código de verificación</span>
+            </div>
+
+        </div>
+    </main>
+
+    {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

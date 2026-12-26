@@ -1,0 +1,62 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}{{ announcement.title }} | MMM Tarija{% endblock %}
+
+{% block meta_description %}
+{{ announcement.title }}. Aviso institucional del Movimiento Misionero Mundial Tarija.
+{% endblock %}
+
+{% block content %}
+<section
+    aria-labelledby="announcement-title"
+    class="bg-[#F4F7FB] px-4 py-10 sm:px-6 sm:py-14 lg:py-16"
+>
+    <article class="mx-auto max-w-4xl">
+
+        <!-- Navegación -->
+        <nav aria-label="Navegación" class="mb-6">
+            <a
+                href="{% url 'pages:home' %}"
+                class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#D7E2EE] bg-white px-4 py-2 text-sm font-medium text-[#0A3C6E] transition-all duration-200 hover:border-[#1783C1] hover:bg-[#F4F7FB] hover:text-[#1783C1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1783C1]"
+            >
+                <span aria-hidden="true">←</span>
+                Volver al inicio
+            </a>
+        </nav>
+
+        <!-- Contenido del aviso -->
+        <div class="overflow-hidden rounded-xl border border-[#D7E2EE] bg-white shadow-sm">
+
+            <header class="px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#1783C1]">
+                    Aviso institucional
+                </span>
+
+                <h1
+                    id="announcement-title"
+                    class="mt-3 text-2xl font-bold leading-tight text-[#0A3C6E] sm:text-3xl lg:text-4xl"
+                >
+                    {{ announcement.title }}
+                </h1>
+
+                <time
+                    datetime="{{ announcement.created_at|date:'c' }}"
+                    class="mt-4 block text-sm text-gray-500"
+                >
+                    Publicado el {{ announcement.created_at|date:"d \d\e F \d\e Y" }}
+                </time>
+            </header>
+
+            <div class="border-t border-[#E5EDF5]"></div>
+
+            <div class="px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
+                <div class="break-words whitespace-pre-line text-[15px] leading-8 text-[#333333] sm:text-base sm:leading-9">
+                    {{ announcement.content }}
+                </div>
+            </div>
+
+        </div>
+
+    </article>
+</section>
+{% endblock %}

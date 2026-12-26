@@ -1,0 +1,252 @@
+
+/* =========================================================
+   MMM TARIJA - DJANGO ADMIN
+   Compatible con temas claro, oscuro y sistema.
+   ========================================================= */
+
+:root {
+    --mmm-primary: #0A3C6E;
+    --mmm-accent: #1783C1;
+    --mmm-border: #D7E1EC;
+}
+
+/* =========================================================
+   TEMA CLARO
+   ========================================================= */
+
+html[data-theme="light"] {
+    color-scheme: light;
+
+    --mmm-page-bg: #F4F7FB;
+    --mmm-surface: #FFFFFF;
+    --mmm-surface-hover: #EAF2FA;
+    --mmm-text: #333333;
+    --mmm-muted: #64748B;
+    --mmm-border: #D7E1EC;
+
+    --mmm-header-bg: #0A3C6E;
+    --mmm-header-text: #FFFFFF;
+    --mmm-breadcrumb-bg: #082F56;
+    --mmm-breadcrumb-text: #FFFFFF;
+
+    --mmm-button-bg: #0A3C6E;
+    --mmm-button-hover: #1783C1;
+    --mmm-button-text: #FFFFFF;
+
+    --mmm-link: #0A3C6E;
+    --mmm-link-hover: #1783C1;
+}
+
+/* =========================================================
+   TEMA OSCURO
+   ========================================================= */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --mmm-page-bg: #151C26;
+    --mmm-surface: #202B38;
+    --mmm-surface-hover: #2A3949;
+    --mmm-text: #E5EDF5;
+    --mmm-muted: #A9B8C8;
+    --mmm-border: #3A4A5C;
+
+    --mmm-header-bg: #102E4C;
+    --mmm-header-text: #FFFFFF;
+    --mmm-breadcrumb-bg: #0B2239;
+    --mmm-breadcrumb-text: #E5EDF5;
+
+    --mmm-button-bg: #1783C1;
+    --mmm-button-hover: #2698D8;
+    --mmm-button-text: #FFFFFF;
+
+    --mmm-link: #71BDF0;
+    --mmm-link-hover: #A1D5FA;
+}
+
+/* =========================================================
+   TEMA SISTEMA
+   ========================================================= */
+
+html[data-theme="auto"] {
+    color-scheme: light dark;
+}
+
+/* Preferencia oscura del sistema */
+@media (prefers-color-scheme: dark) {
+    html[data-theme="auto"] {
+        --mmm-page-bg: #151C26;
+        --mmm-surface: #202B38;
+        --mmm-surface-hover: #2A3949;
+        --mmm-text: #E5EDF5;
+        --mmm-muted: #A9B8C8;
+        --mmm-border: #3A4A5C;
+
+        --mmm-header-bg: #102E4C;
+        --mmm-header-text: #FFFFFF;
+        --mmm-breadcrumb-bg: #0B2239;
+        --mmm-breadcrumb-text: #E5EDF5;
+
+        --mmm-button-bg: #1783C1;
+        --mmm-button-hover: #2698D8;
+        --mmm-button-text: #FFFFFF;
+
+        --mmm-link: #71BDF0;
+        --mmm-link-hover: #A1D5FA;
+    }
+}
+
+/* Preferencia clara del sistema */
+@media (prefers-color-scheme: light) {
+    html[data-theme="auto"] {
+        --mmm-page-bg: #F4F7FB;
+        --mmm-surface: #FFFFFF;
+        --mmm-surface-hover: #EAF2FA;
+        --mmm-text: #333333;
+        --mmm-muted: #64748B;
+        --mmm-border: #D7E1EC;
+
+        --mmm-header-bg: #0A3C6E;
+        --mmm-header-text: #FFFFFF;
+        --mmm-breadcrumb-bg: #082F56;
+        --mmm-breadcrumb-text: #FFFFFF;
+
+        --mmm-button-bg: #0A3C6E;
+        --mmm-button-hover: #1783C1;
+        --mmm-button-text: #FFFFFF;
+
+        --mmm-link: #0A3C6E;
+        --mmm-link-hover: #1783C1;
+    }
+}
+
+/* =========================================================
+   APLICACIÓN DE COLORES
+   ========================================================= */
+
+body {
+    background: var(--mmm-page-bg);
+    color: var(--mmm-text);
+}
+
+#header {
+    background: var(--mmm-header-bg);
+    color: var(--mmm-header-text);
+}
+
+#header a:link,
+#header a:visited,
+#site-name a {
+    color: var(--mmm-header-text);
+}
+
+#site-name a {
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+div.breadcrumbs {
+    background: var(--mmm-breadcrumb-bg);
+    color: var(--mmm-breadcrumb-text);
+}
+
+div.breadcrumbs a {
+    color: var(--mmm-breadcrumb-text);
+}
+
+a:link,
+a:visited {
+    color: var(--mmm-link);
+}
+
+a:hover {
+    color: var(--mmm-link-hover);
+}
+
+/* =========================================================
+   MÓDULOS Y TABLAS
+   ========================================================= */
+
+.module,
+.dashboard .module,
+.inline-group {
+    background: var(--mmm-surface);
+    border: 1px solid var(--mmm-border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: var(--mmm-header-bg);
+    color: var(--mmm-header-text);
+}
+
+#changelist table thead th {
+    background: var(--mmm-surface-hover);
+}
+
+#changelist table tbody tr:hover {
+    background: var(--mmm-surface-hover);
+}
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    background: var(--mmm-button-bg);
+    color: var(--mmm-button-text);
+    border: 1px solid transparent;
+    border-radius: 5px;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover,
+a.button:hover {
+    background: var(--mmm-button-hover);
+    color: #FFFFFF;
+}
+
+.button.default,
+input[type="submit"].default,
+.submit-row input.default {
+    background: var(--mmm-button-hover);
+}
+
+/* =========================================================
+   FORMULARIOS
+   ========================================================= */
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--mmm-accent) !important;
+    outline-color: var(--mmm-accent);
+}
+
+/* =========================================================
+   CONTENIDO
+   ========================================================= */
+
+#content {
+    padding-bottom: 30px;
+}
+
+@media (max-width: 767px) {
+    #site-name a {
+        font-size: 15px;
+    }
+
+    #content {
+        padding: 15px;
+    }
+}

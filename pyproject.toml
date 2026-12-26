@@ -1,0 +1,25 @@
+[project]
+name = "mmm-tarija"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Jose Luis",email = "joseluis.c.jlgl@gmail.com"}
+]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "django (>=6.1.4,<7.0.0)",
+    "psycopg[binary] (>=3.3.10,<4.0.0)",
+    "redis (>=8.2.1,<9.0.0)",
+    "boto3 (>=1.45.3,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [
+    { include = "config", from = "src" },
+    { include = "apps", from = "src" }
+]

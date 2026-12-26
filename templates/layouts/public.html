@@ -1,0 +1,17 @@
+{% extends "layouts/base.html" %}
+
+{% block body %}
+
+    <div class="min-h-screen">
+
+        {% include "components/header/header.html" %}
+
+        <main id="main-content" class="min-h-[60vh]">
+            {% block content %}{% endblock %}
+        </main>
+
+        {% include "components/footer/footer.html" %}
+
+    </div>
+
+{% endblock %}

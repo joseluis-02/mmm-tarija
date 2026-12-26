@@ -1,0 +1,39 @@
+{% load static %}
+
+<!-- Barra de avisos institucionales -->
+<header class="relative z-40 w-full">
+    {% include "components/header/announcement/announcement_bar.html" %}
+</header>
+
+<!-- Identidad institucional: sticky en móviles -->
+<div class="sticky top-0 z-[80] w-full bg-gradient-to-r from-[#0A3C6E] via-[#124F82] to-[#1783C1] shadow-sm lg:static lg:shadow-none">
+
+    <div class="mx-auto flex min-h-[84px] w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:min-h-[90px] sm:px-6 lg:px-8">
+
+        {% include "components/header/brand/brand.html" %}
+
+        {% include "components/header/navigation/mobile/mobile_navigation.html" %}
+
+    </div>
+
+</div>
+
+<!-- Control del menú móvil -->
+<script
+    src="{% static 'js/components/header/navigation/mobile-menu.js' %}"
+    defer
+></script>
+
+<!-- Navegación de escritorio: sticky en escritorio -->
+<nav
+    aria-label="Navegación principal"
+    class="sticky top-0 z-[80] hidden w-full border-b border-[#D7E1EC] bg-[#F4F7FB] shadow-sm lg:block"
+>
+
+    <div class="mx-auto flex h-[58px] max-w-7xl items-stretch px-4 sm:px-6 lg:px-8">
+
+        {% include "components/header/navigation/desktop/desktop_navigation.html" %}
+
+    </div>
+
+</nav>

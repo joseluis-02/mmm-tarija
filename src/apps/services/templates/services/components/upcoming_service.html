@@ -1,0 +1,92 @@
+<section class="relative overflow-hidden rounded-2xl bg-[#0A3C6E] shadow-lg">
+
+    <div class="absolute right-0 top-0 h-full w-1/2 bg-gradient-to-l from-[#1783C1]/20 to-transparent"></div>
+
+    <div class="relative grid gap-6 p-5 sm:p-7 lg:grid-cols-[1fr_auto] lg:items-center lg:p-8">
+
+        <!-- Información principal -->
+        <div class="min-w-0">
+
+            <div class="mb-3 flex items-center gap-2">
+
+                <span class="h-2 w-2 rounded-full bg-[#56B4E9]"></span>
+
+                <span class="text-xs font-bold uppercase tracking-[0.14em] text-blue-200">
+                    {% if upcoming_service.service_type == "SPECIAL" %}
+                        Servicio especial destacado
+                    {% else %}
+                        Próximo culto
+                    {% endif %}
+                </span>
+
+            </div>
+
+            <h3 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+                {{ upcoming_service.title }}
+            </h3>
+
+            {% if upcoming_service.description %}
+                <p class="mt-2 max-w-xl text-sm leading-6 text-blue-100/80">
+                    {{ upcoming_service.description }}
+                </p>
+            {% endif %}
+
+            <div class="mt-5 flex items-center gap-2 text-sm font-medium text-blue-100/80">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    class="shrink-0 text-[#56B4E9]"
+                    aria-hidden="true"
+                >
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+
+                {{ upcoming_service.location }}
+
+            </div>
+
+        </div>
+
+        <!-- Fecha y horario -->
+        <div class="grid grid-cols-2 gap-5 border-t border-white/15 pt-5 lg:min-w-[260px] lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-blue-200/70">
+                    Fecha
+                </p>
+
+                <p class="mt-1 text-base font-bold capitalize text-white">
+                    {{ upcoming_service.starts_at|date:"D, j M Y" }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-blue-200/70">
+                    Hora
+                </p>
+
+                <p class="mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                    {{ upcoming_service.starts_at|time:"g:i A" }}
+                </p>
+
+                {% if upcoming_service.ends_at %}
+                    <p class="mt-1 text-xs text-blue-100/70">
+                        Hasta {{ upcoming_service.ends_at|time:"g:i A" }}
+                    </p>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="h-1 w-full bg-gradient-to-r from-[#1783C1] via-[#56B4E9] to-[#0A3C6E]"></div>
+
+</section>

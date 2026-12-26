@@ -1,0 +1,125 @@
+{% with current_url=request.resolver_match.url_name %}
+
+<div class="flex w-full items-center justify-between">
+
+    <!-- Navegación principal -->
+    <nav
+        aria-label="Secciones del sitio"
+        class="flex h-full items-center gap-1"
+    >
+        <a
+            href="{% url 'pages:home' %}"
+            {% if current_url == 'home' %}aria-current="page"{% endif %}
+            class="inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors duration-200
+            {% if current_url == 'home' %}
+                bg-[#0A3C6E] text-white shadow-sm
+            {% else %}
+                text-[#0A3C6E] hover:bg-[#E3F1FA] hover:text-[#1783C1]
+            {% endif %}"
+        >
+            Inicio
+        </a>
+
+    </nav>
+
+    <!-- Acciones -->
+    <div class="flex items-center gap-2.5">
+
+        {% if request.user.is_authenticated %}
+
+            <!-- Mi Iglesia -->
+            <a
+                href="{% url 'memberships:status' %}"
+                class="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#0A3C6E]/20 bg-white px-5 text-xs font-semibold text-[#0A3C6E] shadow-sm transition-all duration-200 hover:border-[#1783C1] hover:bg-[#E3F1FA] hover:text-[#1783C1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1783C1]"
+            >
+                <svg
+                    class="size-4 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/>
+                </svg>
+
+                Mi Iglesia
+            </a>
+
+            {% if request.user.is_staff and request.user.is_active %}
+
+                <!-- Panel administrativo -->
+                <a
+                    href="{% url 'admin:index' %}"
+                    aria-label="Acceder al panel administrativo"
+                    class="group inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#1783C1]/30 bg-[#EAF4FB] px-5 text-xs font-semibold text-[#0A3C6E] shadow-sm transition-all duration-200 hover:border-[#1783C1] hover:bg-[#D7ECF8] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1783C1]"
+                >
+                    <svg
+                        class="size-4 shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+
+                    Panel administrativo
+                </a>
+
+            {% endif %}
+
+            <!-- Cerrar sesión -->
+            <form method="post" action="{% url 'users:logout' %}">
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="inline-flex h-10 items-center justify-center rounded-full bg-[#0A3C6E] px-5 text-xs font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#1783C1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1783C1]"
+                >
+                    Cerrar sesión
+                </button>
+            </form>
+
+        {% else %}
+
+            <!-- Identificarse -->
+            <a
+                href="{% url 'users:login' %}"
+                class="inline-flex h-10 items-center justify-center rounded-full border border-[#0A3C6E]/20 bg-white px-5 text-xs font-semibold text-[#0A3C6E] shadow-sm transition-colors duration-200 hover:border-[#1783C1] hover:bg-[#E3F1FA] hover:text-[#1783C1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1783C1]"
+            >
+                Identificarse
+            </a>
+
+        {% endif %}
+
+        <!-- Bethel Refugio -->
+        <a
+            href="https://mirefugio.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#1783C1] px-5 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#0A3C6E] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1783C1]"
+        >
+            Mi Refugio
+
+            <svg
+                class="size-3.5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+            >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+        </a>
+
+    </div>
+
+</div>
+
+{% endwith %}
