@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from urllib.parse import quote
 
 from .environment import load_environment
 
@@ -245,21 +246,42 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = "users.User"
 
 # ---------------------------------------------------------------------
-# CACHE
+# CACHE - REDIS
 # ---------------------------------------------------------------------
 
 REDIS_HOST = ENVIRONMENT.get("REDIS_HOST", "127.0.0.1")
-REDIS_PORT = ENVIRONMENT.get("REDIS_PORT", "6379")
-REDIS_DB = ENVIRONMENT.get("REDIS_DB", "5")
+REDIS_PORT = int(ENVIRONMENT.get("REDIS_PORT", 6379))
+REDIS_DB = int(ENVIRONMENT.get("REDIS_DB", 5))
+REDIS_PASSWORD = ENVIRONMENT.get("REDIS_PASSWORD") or None
 
-REDIS_URL = f"redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}"
+if not 0 <= REDIS_DB <= 15:
+    raise ValueError("REDIS_DB debe estar entre 0 y 15.")
+
+if not 1 <= REDIS_PORT <= 65535:
+    raise ValueError("REDIS_PORT no es válido.")
+
+REDIS_AUTH = (
+    f":{quote(REDIS_PASSWORD, safe='')}@"
+    if REDIS_PASSWORD
+    else ""
+)
+
+REDIS_URL = (
+    f"redis://{REDIS_AUTH}"
+    f"{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}"
+)
 
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
         "LOCATION": REDIS_URL,
-        "TIMEOUT": 300,
         "KEY_PREFIX": "mmm_tarija",
+        "TIMEOUT": 300,
+        "OPTIONS": {
+            "socket_connect_timeout": 5,
+            "socket_timeout": 5,
+            "health_check_interval": 30,
+        },
     },
 }
 
