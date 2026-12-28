@@ -115,7 +115,10 @@ def login_view(request: HttpRequest) -> HttpResponse:
 
     if request.method == "POST" and form.is_valid():
         email = form.cleaned_data["email"]
-        ip_address = request.META.get("REMOTE_ADDR", "")
+        ip_address = (
+            request.META.get("HTTP_X_REAL_IP")
+            or request.META.get("REMOTE_ADDR", "")
+        )
 
         # Limpia una solicitud OTP anterior.
         request.session.pop(OTP_EMAIL_SESSION_KEY, None)

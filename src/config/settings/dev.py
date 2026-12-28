@@ -9,12 +9,13 @@ from .base import *
 
 DEBUG = False
 
-# IP pública del Droplet y direcciones locales.
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    "165.227.177.110",
-]
+# ---------------------------------------------------------------------
+# HOSTS AND CSRF
+# ---------------------------------------------------------------------
+
+ALLOWED_HOSTS = ENVIRONMENT["ALLOWED_HOSTS"]
+
+CSRF_TRUSTED_ORIGINS = ENVIRONMENT["CSRF_TRUSTED_ORIGINS"]
 
 # ---------------------------------------------------------------------
 # SECURITY
@@ -37,14 +38,6 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # Protección contra inclusión de la página en marcos externos.
 X_FRAME_OPTIONS = "DENY"
-
-# ---------------------------------------------------------------------
-# CSRF
-# ---------------------------------------------------------------------
-
-CSRF_TRUSTED_ORIGINS = [
-    "http://165.227.177.110",
-]
 
 # ---------------------------------------------------------------------
 # EMAIL
