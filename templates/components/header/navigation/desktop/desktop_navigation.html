@@ -20,6 +20,19 @@
             Inicio
         </a>
 
+        <a
+            href="{% url 'pages:churches' %}"
+            {% if current_url == 'churches' %}aria-current="page"{% endif %}
+            class="inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors duration-200
+            {% if current_url == 'churches' %}
+                bg-[#0A3C6E] text-white shadow-sm
+            {% else %}
+                text-[#0A3C6E] hover:bg-[#E3F1FA] hover:text-[#1783C1]
+            {% endif %}"
+        >
+            Iglesias
+        </a>
+
     </nav>
 
     <!-- Acciones -->

@@ -8,36 +8,31 @@
     inert
     aria-hidden="true"
     aria-label="Menú de navegación"
-    class="invisible fixed inset-y-0 right-0 z-[100] flex w-[min(86%,380px)] translate-x-full flex-col border-l border-[#D7E1EC] bg-white shadow-2xl transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:hidden"
+    class="invisible fixed inset-y-0 right-0 z-[100] flex w-[80%] md:w-[60%] translate-x-full flex-col border-l border-[#D7E1EC] bg-white shadow-2xl transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:hidden"
 >
 
     <!-- Encabezado -->
     <div class="flex min-h-[76px] shrink-0 items-center justify-between border-b border-[#D7E1EC] px-5">
 
+        <!-- Mi Refugio -->
         <a
-            href="{% url 'pages:home' %}"
-            aria-label="MMM Tarija - Inicio"
-            class="flex min-w-0 items-center gap-3"
+            href="https://mirefugio.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-9 items-center justify-center gap-2 rounded-full bg-[#1783C1] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0A3C6E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1783C1]"
         >
-            <span class="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
-                <img
-                    src="{% static 'images/branding/logo-mmm-tarija.svg' %}"
-                    alt="Logotipo MMM Tarija"
-                    class="size-full object-contain"
-                    width="44"
-                    height="44"
-                >
-            </span>
+            Mi Refugio
 
-            <span class="flex min-w-0 flex-col gap-1">
-                <span class="font-display text-xs font-extrabold leading-tight text-[#0A3C6E]">
-                    MOVIMIENTO MISIONERO MUNDIAL
-                </span>
-
-                <span class="text-[10px] font-semibold tracking-wide text-[#1783C1]">
-                    IGLESIA CENTRAL · TARIJA
-                </span>
-            </span>
+            <svg
+                class="size-3.5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+            >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
+            </svg>
         </a>
 
         <!-- Cerrar -->
@@ -96,6 +91,20 @@
                 </svg>
 
                 Inicio
+            </a>
+
+            <!-- Conócenos -->
+            <a
+                href="{% url 'pages:churches' %}"
+                {% if current_url == 'churches' %}aria-current="page"{% endif %}
+                class="inline-flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-semibold transition-colors
+                {% if current_url == 'churches' %}
+                    bg-[#0A3C6E] text-white
+                {% else %}
+                    text-[#475569] hover:bg-[#F4F7FB] hover:text-[#0A3C6E]
+                {% endif %}"
+            >
+                Iglesias
             </a>
 
         </nav>
@@ -178,27 +187,6 @@
                 </a>
 
             {% endif %}
-
-            <!-- Bethel Refugio -->
-            <a
-                href="https://mirefugio.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#1783C1] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0A3C6E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1783C1]"
-            >
-                Mi Refugio
-
-                <svg
-                    class="size-3.5 shrink-0"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
-                </svg>
-            </a>
 
         </div>
 

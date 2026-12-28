@@ -1,7 +1,7 @@
 from django.urls import reverse
 
 from apps.announcements.selectors import get_active_announcements
-from apps.memberships.selectors import user_has_active_membership
+#from apps.memberships.selectors import user_has_active_membership
 from apps.pages.utils.announcement_formatter import (
     truncate_announcement,
 )
@@ -13,16 +13,16 @@ def announcements_context(request):
     a usuarios con membresía oficial activa.
     """
     user = request.user
-
+    '''
     if (
         not user.is_authenticated
         or not user.is_email_verified
-        or not user_has_active_membership(user.pk)
+        #or not user_has_active_membership(user.pk)
     ):
         return {
             "announcements": [],
         }
-
+    '''
     announcements = get_active_announcements()
 
     formatted_announcements = [

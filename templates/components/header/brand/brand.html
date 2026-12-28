@@ -26,6 +26,11 @@
         <span class="truncate font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-white sm:text-xs sm:tracking-[0.12em]">
             IGLESIA CENTRAL · TARIJA
         </span>
+        {% if request.user.is_authenticated %}
+            <span class="truncate font-sans text-[9px] font-medium tracking-wide text-white/85 sm:text-[10px]">
+                {{ request.user.email }}
+            </span>
+        {% endif %}
 
     </span>
 </a>

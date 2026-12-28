@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 from django import forms
@@ -34,6 +35,13 @@ class MembershipRequestForm(forms.Form):
             )
             .select_related("parent")
             .order_by("name")
+        )
+
+        self.fields["church"].label_from_instance = (
+            lambda church: (
+                f"{church.name} "
+                f"({church.get_church_type_display()})"
+            )
         )
 
     def clean(self):
